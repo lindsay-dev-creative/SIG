@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIG open items: time and SEO impact</title>
+<meta name="claude:search" content="A ranked page of open website items for a self care brand, sorted twice: by how long each takes, and by how much each helps search and AI answer visibility. Two stacked lists with quick wins highlighted. Like an effort versus impact list.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, formal, few hues, plenty of air.
+   IDEA: a printed priority card a studio hands a client.
+   PICTURE: the two ranked lists themselves, one above the other.
+   COLOUR and TYPE: white ground, SIG burgundy lead, warm gray support; Cormorant titles, Source Sans text.
+   LAYOUT: finding as title, chart in the first screen, then the time list, then the impact list below it. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1213);--ink:light-dark(#2a2324,#f1e9e7);--soft:light-dark(#6f6562,#b8aaa6);--line:light-dark(#e7e0dd,#3a2c2d);--brand:light-dark(#5f2426,#d99a97);--pale:light-dark(#d9cfcc,#4a3a3a);--tint:light-dark(#f7f1f0,#241819)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);max-width:860px;margin:0 auto}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;text-wrap:balance;color:var(--brand);margin:0}
+h1{font-size:clamp(32px,4.4vw,50px);max-width:22ch}
+h2{font-size:clamp(26px,3vw,34px);margin-bottom:6px}
+.lede{color:var(--soft);max-width:62ch;margin:14px 0 0}
+.list{max-width:860px;border-top:1px solid var(--line)}
+.list p.sub{color:var(--soft);margin:0 0 14px}
+ol{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:14px 0;border-bottom:1px solid var(--line)}
+li b{font-weight:600}
+li .tag{white-space:nowrap;font-size:14px;color:var(--brand);text-align:right}
+li .why{grid-column:1/-1;color:var(--soft);font-size:15px}
+li.q b{color:var(--brand)}
+.note{color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header class="band">
+<h1>Menu labels and two short descriptions are the quick SEO wins; the About pages matter most but take longest</h1>
+<p class="lede">The open items from the Dec 9 Signature Society and Adtrain agenda, ranked twice: first by time, then by SEO/GEO impact. Quick wins, fast and high impact, are in burgundy.</p>
+</header>
+
+<section class="band list">
+<div><h2>Least time to most</h2><p class="sub">Build time once copy, dates or content are in hand.</p><ol id="time"></ol></div>
+</section>
+
+<section class="band list">
+<div><h2>Most SEO/GEO impact to least</h2><p class="sub">How much it helps search engines and AI answers find and describe SIG.</p><ol id="impact"></ol></div>
+</section>
+
+<p class="band note">Times are estimates for the build only. Items marked "waits on" can't start until that is supplied. Impact rankings are judgement, not measured; Adtrain's keyword tracker will show real movement.</p>
+
+<script>
+{
+const items={
+banner:{t:"Top banner",time:"Minutes",tw:"Theme setting; copy is drafted, needs approval.",iw:"Conversion only. Search engines give banner text little weight."},
+news:{t:"Newsletter line",time:"Minutes",tw:"One line of copy under Join the Society.",iw:"Conversion only."},
+hero:{t:"Hero intro line",time:"Under an hour",tw:"Waits on new copy.",iw:"Gives the homepage a crawlable sentence on what SIG makes."},
+reserve:{t:"Reserve link",time:"Under an hour",tw:"A link block on The Heirloom and The Signature Edit pages.",iw:"Internal links tell search engines The Reserve is where the blades are."},
+mrbl:{t:"MRBL description",time:"Under an hour",tw:"Waits on new copy.",iw:"Adds descriptive words (marble, hairbrush) to the flagship product page."},
+menu:{t:"Menu labels",time:"1 to 2 hours",tw:"Header markup on desktop and phone.",iw:"Puts plain product terms in links on every page, which search and AI read as what SIG sells."},
+popup:{t:"MRBL popup",time:"Under an hour after a decision",tw:"Waits on keep or link straight through.",iw:"Linking straight through removes a step between the page and the product."},
+dispatch:{t:"Dispatch line",time:"1 to 2 hours",tw:"Waits on dispatch time and holiday date.",iw:"Conversion, not search."},
+refills:{t:"Refills + reminder",time:"Half a day to a day",tw:"Menu link plus a Klaviyo blade reminder flow.",iw:"The menu link helps The Reserve; the email has no search effect."},
+photos:{t:"Customer photos",time:"Days",tw:"Waits on content and an approved Judge.me design.",iw:"Reviews and review markup add star ratings and the trust signals AI answers cite."},
+about:{t:"About pages",time:"Days",tw:"The House and The Society: keyword map, copy, design and build.",iw:"New pages that say who SIG is; AI answers lean on brand pages, and Adtrain's keyword map targets them."}};
+const timeOrder=["banner","news","hero","reserve","mrbl","menu","popup","dispatch","refills","photos","about"];
+const impOrder=["about","menu","mrbl","hero","photos","reserve","refills","popup","dispatch","banner","news"];
+const impTag=k=>{const i=impOrder.indexOf(k);return i<4?"High":i<7?"Medium":"Low"};
+const quick=new Set(["menu","mrbl","hero","reserve"]);
+document.getElementById("time").innerHTML=timeOrder.map(k=>`<li class="${quick.has(k)?"q":""}"><b>${items[k].t}</b><span class="tag">${items[k].time}</span><span class="why">${items[k].tw}</span></li>`).join("");
+document.getElementById("impact").innerHTML=impOrder.map(k=>`<li class="${quick.has(k)?"q":""}"><b>${items[k].t}</b><span class="tag">${impTag(k)}</span><span class="why">${items[k].iw}</span></li>`).join("");
+}
+</script>
+</body>
+</html>
